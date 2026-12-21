@@ -4,6 +4,7 @@ import json
 import os
 import time
 import urllib.request
+from urllib.parse import quote
 
 import websockets
 from aiokafka import AIOKafkaProducer
@@ -19,7 +20,9 @@ BOOTSTRAP = os.environ.get("KAFKA", "kafka:9092")
 HOST = "wss://data-stream.binance.vision/stream?streams="
 SYMBOLS = {pair: symbol for symbol, pair in PAIRS.items()}
 HEARTBEAT_SECONDS = 2
-BOOK = "https://data-api.binance.vision/api/v3/ticker/bookTicker"
+# Only our pairs: the full list is thousands of rows and slow to download.
+BOOK = "https://data-api.binance.vision/api/v3/ticker/bookTicker?symbols=" + quote(
+    json.dumps(list(SYMBOLS), separators=(",", ":")))
 
 
 def to_event(stream, data, offset_ms, now_ms):
@@ -58,8 +61,14 @@ def opening_quotes(book, offset_ms, now_ms):
 
 
 def fetch_book():
-    with urllib.request.urlopen(BOOK, timeout=10) as response:
-        return json.load(response)
+    """The current book, or nothing: the live stream must keep running when this request fails."""
+    asked_at = int(time.time() * 1000)
+    try:
+        with urllib.request.urlopen(BOOK, timeout=10) as response:
+            return json.load(response), asked_at
+    except (OSError, ValueError) as error:
+        print("opening quotes unavailable, waiting for the stream", repr(error)[:200], flush=True)
+        return [], asked_at
 
 
 async def create_topics():
@@ -98,11 +107,8 @@ async def main():
             try:
                 async with websockets.connect(HOST + streams, ping_interval=20, max_queue=4096) as socket:
                     print("connected", len(SYMBOLS), "pairs", flush=True)
-                    asked_at = int(time.time() * 1000)
-                    quotes = opening_quotes(await asyncio.to_thread(fetch_book), state["offset_ms"], asked_at)
-                    for item in quotes.values():
-                        await producer.send(TOPIC, item.model_dump_json().encode(), key=item.symbol.encode())
-                    next_beat = time.time() + HEARTBEAT_SECONDS
+                    quotes, next_beat = {}, time.time() + HEARTBEAT_SECONDS
+                    opening = asyncio.create_task(asyncio.to_thread(fetch_book))
                     while True:
                         message = json.loads(await asyncio.wait_for(socket.recv(), timeout=15))
                         try:
@@ -114,6 +120,13 @@ async def main():
                             await producer.send(DEAD_LETTER_TOPIC, json.dumps(body).encode())
                             continue
                         outgoing = [event]
+                        if opening and opening.done():
+                            book, asked_at = opening.result()
+                            for symbol, item in opening_quotes(book, state["offset_ms"], asked_at).items():
+                                if symbol not in quotes:
+                                    quotes[symbol] = item
+                                    outgoing.append(item)
+                            opening = None
                         if event.kind == "quote":
                             quotes[event.symbol] = event
                         # Beats are sent only on arrival of a live message, so a dead feed stops them at once.

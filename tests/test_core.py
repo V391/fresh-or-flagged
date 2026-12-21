@@ -128,6 +128,18 @@ def test_quiet_tokens_have_a_quote_as_soon_as_the_feed_connects():
     assert (quotes["ZRX"].price, quotes["ZRX"].confirmed_at_ms) == (pytest.approx(0.062), 1_000_500)
 
 
+def test_opening_request_asks_for_our_pairs_only_and_never_raises(monkeypatch):
+    asked = []
+
+    def broken(url, timeout):
+        asked.append(url)
+        raise OSError("network down")
+
+    monkeypatch.setattr(producer.urllib.request, "urlopen", broken)
+    assert producer.fetch_book()[0] == []
+    assert asked[0].count("USDT") == len(producer.PAIRS) and "%5B%22" in asked[0]
+
+
 def test_api_never_invents_a_price(monkeypatch):
     with pytest.raises(HTTPException) as no_data:
         call(FakeStore(down=True), monkeypatch, symbols="BTC")
