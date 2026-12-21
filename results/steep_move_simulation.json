@@ -1,0 +1,614 @@
+{
+ "note": "Simulation: measured delays replayed over a 15% hourly move. Not an observed Trust Wallet error.",
+ "tracking_hours": 1.04,
+ "steady_15pct_hour": {
+  "cmcdex": {
+   "delays_divided_by_1": {
+    "typical_error_pct": 0.85,
+    "worst_5pct_error_pct": 7.5,
+    "share_of_time_over_1pct": 46.3,
+    "share_of_time_over_5pct": 10.5
+   },
+   "delays_divided_by_2": {
+    "typical_error_pct": 0.46,
+    "worst_5pct_error_pct": 4.94,
+    "share_of_time_over_1pct": 31.9,
+    "share_of_time_over_5pct": 4.9
+   },
+   "delays_divided_by_5": {
+    "typical_error_pct": 0.19,
+    "worst_5pct_error_pct": 2.74,
+    "share_of_time_over_1pct": 14.0,
+    "share_of_time_over_5pct": 2.1
+   },
+   "delays_divided_by_10": {
+    "typical_error_pct": 0.1,
+    "worst_5pct_error_pct": 1.55,
+    "share_of_time_over_1pct": 6.7,
+    "share_of_time_over_5pct": 0.0
+   }
+  },
+  "coinmarketcap": {
+   "delays_divided_by_1": {
+    "typical_error_pct": 0.02,
+    "worst_5pct_error_pct": 0.02,
+    "share_of_time_over_1pct": 0.0,
+    "share_of_time_over_5pct": 0.0
+   },
+   "delays_divided_by_2": {
+    "typical_error_pct": 0.01,
+    "worst_5pct_error_pct": 0.01,
+    "share_of_time_over_1pct": 0.0,
+    "share_of_time_over_5pct": 0.0
+   },
+   "delays_divided_by_5": {
+    "typical_error_pct": 0.0,
+    "worst_5pct_error_pct": 0.0,
+    "share_of_time_over_1pct": 0.0,
+    "share_of_time_over_5pct": 0.0
+   },
+   "delays_divided_by_10": {
+    "typical_error_pct": 0.0,
+    "worst_5pct_error_pct": 0.0,
+    "share_of_time_over_1pct": 0.0,
+    "share_of_time_over_5pct": 0.0
+   }
+  }
+ },
+ "steady_by_token": [
+  {
+   "symbol": "GRT",
+   "source": "cmcdex",
+   "typical_delay_s": 4262.5,
+   "typical_error_pct": 8.11,
+   "worst_5pct_error_pct": 16.28,
+   "share_of_time_over_1pct": 93.4,
+   "share_of_time_over_5pct": 68.1
+  },
+  {
+   "symbol": "BAT",
+   "source": "cmcdex",
+   "typical_delay_s": 853.8,
+   "typical_error_pct": 3.0,
+   "worst_5pct_error_pct": 8.53,
+   "share_of_time_over_1pct": 82.2,
+   "share_of_time_over_5pct": 25.8
+  },
+  {
+   "symbol": "ZRX",
+   "source": "cmcdex",
+   "typical_delay_s": 661.8,
+   "typical_error_pct": 2.45,
+   "worst_5pct_error_pct": 15.38,
+   "share_of_time_over_1pct": 79.0,
+   "share_of_time_over_5pct": 30.3
+  },
+  {
+   "symbol": "ENS",
+   "source": "cmcdex",
+   "typical_delay_s": 452.7,
+   "typical_error_pct": 1.78,
+   "worst_5pct_error_pct": 5.59,
+   "share_of_time_over_1pct": 69.6,
+   "share_of_time_over_5pct": 9.5
+  },
+  {
+   "symbol": "SNX",
+   "source": "cmcdex",
+   "typical_delay_s": 469.2,
+   "typical_error_pct": 1.63,
+   "worst_5pct_error_pct": 9.06,
+   "share_of_time_over_1pct": 60.1,
+   "share_of_time_over_5pct": 22.8
+  },
+  {
+   "symbol": "CRV",
+   "source": "cmcdex",
+   "typical_delay_s": 405.9,
+   "typical_error_pct": 1.58,
+   "worst_5pct_error_pct": 6.5,
+   "share_of_time_over_1pct": 65.7,
+   "share_of_time_over_5pct": 16.8
+  },
+  {
+   "symbol": "APE",
+   "source": "cmcdex",
+   "typical_delay_s": 413.5,
+   "typical_error_pct": 1.55,
+   "worst_5pct_error_pct": 5.05,
+   "share_of_time_over_1pct": 62.5,
+   "share_of_time_over_5pct": 5.2
+  },
+  {
+   "symbol": "SUSHI",
+   "source": "cmcdex",
+   "typical_delay_s": 405.2,
+   "typical_error_pct": 1.52,
+   "worst_5pct_error_pct": 4.62,
+   "share_of_time_over_1pct": 60.8,
+   "share_of_time_over_5pct": 3.3
+  },
+  {
+   "symbol": "YFI",
+   "source": "cmcdex",
+   "typical_delay_s": 358.0,
+   "typical_error_pct": 1.42,
+   "worst_5pct_error_pct": 4.94,
+   "share_of_time_over_1pct": 63.0,
+   "share_of_time_over_5pct": 4.6
+  },
+  {
+   "symbol": "1INCH",
+   "source": "cmcdex",
+   "typical_delay_s": 388.9,
+   "typical_error_pct": 1.34,
+   "worst_5pct_error_pct": 8.23,
+   "share_of_time_over_1pct": 55.1,
+   "share_of_time_over_5pct": 19.0
+  },
+  {
+   "symbol": "COMP",
+   "source": "cmcdex",
+   "typical_delay_s": 275.3,
+   "typical_error_pct": 1.11,
+   "worst_5pct_error_pct": 4.69,
+   "share_of_time_over_1pct": 53.5,
+   "share_of_time_over_5pct": 3.7
+  },
+  {
+   "symbol": "FET",
+   "source": "cmcdex",
+   "typical_delay_s": 269.7,
+   "typical_error_pct": 1.08,
+   "worst_5pct_error_pct": 5.17,
+   "share_of_time_over_1pct": 53.3,
+   "share_of_time_over_5pct": 5.9
+  },
+  {
+   "symbol": "INJ",
+   "source": "cmcdex",
+   "typical_delay_s": 221.1,
+   "typical_error_pct": 0.84,
+   "worst_5pct_error_pct": 5.29,
+   "share_of_time_over_1pct": 46.6,
+   "share_of_time_over_5pct": 6.2
+  },
+  {
+   "symbol": "LDO",
+   "source": "cmcdex",
+   "typical_delay_s": 167.1,
+   "typical_error_pct": 0.71,
+   "worst_5pct_error_pct": 2.53,
+   "share_of_time_over_1pct": 36.4,
+   "share_of_time_over_5pct": 0.0
+  },
+  {
+   "symbol": "SHIB",
+   "source": "cmcdex",
+   "typical_delay_s": 117.6,
+   "typical_error_pct": 0.51,
+   "worst_5pct_error_pct": 2.89,
+   "share_of_time_over_1pct": 27.2,
+   "share_of_time_over_5pct": 0.0
+  },
+  {
+   "symbol": "AAVE",
+   "source": "cmcdex",
+   "typical_delay_s": 109.2,
+   "typical_error_pct": 0.49,
+   "worst_5pct_error_pct": 1.13,
+   "share_of_time_over_1pct": 8.9,
+   "share_of_time_over_5pct": 0.0
+  },
+  {
+   "symbol": "TWT",
+   "source": "cmcdex",
+   "typical_delay_s": 110.8,
+   "typical_error_pct": 0.47,
+   "worst_5pct_error_pct": 1.89,
+   "share_of_time_over_1pct": 25.7,
+   "share_of_time_over_5pct": 0.0
+  },
+  {
+   "symbol": "PEPE",
+   "source": "cmcdex",
+   "typical_delay_s": 100.7,
+   "typical_error_pct": 0.44,
+   "worst_5pct_error_pct": 2.0,
+   "share_of_time_over_1pct": 26.6,
+   "share_of_time_over_5pct": 0.0
+  },
+  {
+   "symbol": "UNI",
+   "source": "cmcdex",
+   "typical_delay_s": 38.4,
+   "typical_error_pct": 0.17,
+   "worst_5pct_error_pct": 0.56,
+   "share_of_time_over_1pct": 0.0,
+   "share_of_time_over_5pct": 0.0
+  },
+  {
+   "symbol": "LINK",
+   "source": "cmcdex",
+   "typical_delay_s": 35.2,
+   "typical_error_pct": 0.16,
+   "worst_5pct_error_pct": 0.79,
+   "share_of_time_over_1pct": 2.3,
+   "share_of_time_over_5pct": 0.0
+  },
+  {
+   "symbol": "CAKE",
+   "source": "cmcdex",
+   "typical_delay_s": 16.1,
+   "typical_error_pct": 0.07,
+   "worst_5pct_error_pct": 0.35,
+   "share_of_time_over_1pct": 0.0,
+   "share_of_time_over_5pct": 0.0
+  },
+  {
+   "symbol": "BTC",
+   "source": "coinmarketcap",
+   "typical_delay_s": 4.4,
+   "typical_error_pct": 0.02,
+   "worst_5pct_error_pct": 0.02,
+   "share_of_time_over_1pct": 0.0,
+   "share_of_time_over_5pct": 0.0
+  },
+  {
+   "symbol": "ETH",
+   "source": "coinmarketcap",
+   "typical_delay_s": 4.4,
+   "typical_error_pct": 0.02,
+   "worst_5pct_error_pct": 0.02,
+   "share_of_time_over_1pct": 0.0,
+   "share_of_time_over_5pct": 0.0
+  },
+  {
+   "symbol": "SOL",
+   "source": "coinmarketcap",
+   "typical_delay_s": 4.4,
+   "typical_error_pct": 0.02,
+   "worst_5pct_error_pct": 0.03,
+   "share_of_time_over_1pct": 0.0,
+   "share_of_time_over_5pct": 0.0
+  },
+  {
+   "symbol": "BNB",
+   "source": "coinmarketcap",
+   "typical_delay_s": 4.3,
+   "typical_error_pct": 0.02,
+   "worst_5pct_error_pct": 0.02,
+   "share_of_time_over_1pct": 0.0,
+   "share_of_time_over_5pct": 0.0
+  },
+  {
+   "symbol": "LTC",
+   "source": "coinmarketcap",
+   "typical_delay_s": 4.4,
+   "typical_error_pct": 0.02,
+   "worst_5pct_error_pct": 0.02,
+   "share_of_time_over_1pct": 0.0,
+   "share_of_time_over_5pct": 0.0
+  },
+  {
+   "symbol": "DOGE",
+   "source": "coinmarketcap",
+   "typical_delay_s": 4.3,
+   "typical_error_pct": 0.02,
+   "worst_5pct_error_pct": 0.02,
+   "share_of_time_over_1pct": 0.0,
+   "share_of_time_over_5pct": 0.0
+  },
+  {
+   "symbol": "BCH",
+   "source": "coinmarketcap",
+   "typical_delay_s": 4.3,
+   "typical_error_pct": 0.02,
+   "worst_5pct_error_pct": 0.02,
+   "share_of_time_over_1pct": 0.0,
+   "share_of_time_over_5pct": 0.0
+  },
+  {
+   "symbol": "TRX",
+   "source": "coinmarketcap",
+   "typical_delay_s": 4.3,
+   "typical_error_pct": 0.02,
+   "worst_5pct_error_pct": 0.02,
+   "share_of_time_over_1pct": 0.0,
+   "share_of_time_over_5pct": 0.0
+  },
+  {
+   "symbol": "XRP",
+   "source": "coinmarketcap",
+   "typical_delay_s": 4.3,
+   "typical_error_pct": 0.02,
+   "worst_5pct_error_pct": 0.02,
+   "share_of_time_over_1pct": 0.0,
+   "share_of_time_over_5pct": 0.0
+  },
+  {
+   "symbol": "XLM",
+   "source": "coinmarketcap",
+   "typical_delay_s": 4.3,
+   "typical_error_pct": 0.02,
+   "worst_5pct_error_pct": 0.02,
+   "share_of_time_over_1pct": 0.0,
+   "share_of_time_over_5pct": 0.0
+  },
+  {
+   "symbol": "DOT",
+   "source": "coinmarketcap",
+   "typical_delay_s": 4.4,
+   "typical_error_pct": 0.02,
+   "worst_5pct_error_pct": 0.02,
+   "share_of_time_over_1pct": 0.0,
+   "share_of_time_over_5pct": 0.0
+  },
+  {
+   "symbol": "ADA",
+   "source": "coinmarketcap",
+   "typical_delay_s": 4.3,
+   "typical_error_pct": 0.02,
+   "worst_5pct_error_pct": 0.02,
+   "share_of_time_over_1pct": 0.0,
+   "share_of_time_over_5pct": 0.0
+  },
+  {
+   "symbol": "NEAR",
+   "source": "coinmarketcap",
+   "typical_delay_s": 4.2,
+   "typical_error_pct": 0.02,
+   "worst_5pct_error_pct": 0.03,
+   "share_of_time_over_1pct": 0.0,
+   "share_of_time_over_5pct": 0.0
+  },
+  {
+   "symbol": "SUI",
+   "source": "coinmarketcap",
+   "typical_delay_s": 4.3,
+   "typical_error_pct": 0.02,
+   "worst_5pct_error_pct": 0.02,
+   "share_of_time_over_1pct": 0.0,
+   "share_of_time_over_5pct": 0.0
+  },
+  {
+   "symbol": "APT",
+   "source": "coinmarketcap",
+   "typical_delay_s": 4.3,
+   "typical_error_pct": 0.02,
+   "worst_5pct_error_pct": 0.02,
+   "share_of_time_over_1pct": 0.0,
+   "share_of_time_over_5pct": 0.0
+  },
+  {
+   "symbol": "ATOM",
+   "source": "coinmarketcap",
+   "typical_delay_s": 4.3,
+   "typical_error_pct": 0.02,
+   "worst_5pct_error_pct": 0.02,
+   "share_of_time_over_1pct": 0.0,
+   "share_of_time_over_5pct": 0.0
+  },
+  {
+   "symbol": "ALGO",
+   "source": "coinmarketcap",
+   "typical_delay_s": 4.5,
+   "typical_error_pct": 0.02,
+   "worst_5pct_error_pct": 0.03,
+   "share_of_time_over_1pct": 0.0,
+   "share_of_time_over_5pct": 0.0
+  },
+  {
+   "symbol": "FIL",
+   "source": "coinmarketcap",
+   "typical_delay_s": 4.5,
+   "typical_error_pct": 0.02,
+   "worst_5pct_error_pct": 0.03,
+   "share_of_time_over_1pct": 0.0,
+   "share_of_time_over_5pct": 0.0
+  },
+  {
+   "symbol": "ICP",
+   "source": "coinmarketcap",
+   "typical_delay_s": 4.4,
+   "typical_error_pct": 0.02,
+   "worst_5pct_error_pct": 0.03,
+   "share_of_time_over_1pct": 0.0,
+   "share_of_time_over_5pct": 0.0
+  },
+  {
+   "symbol": "VET",
+   "source": "coinmarketcap",
+   "typical_delay_s": 4.4,
+   "typical_error_pct": 0.02,
+   "worst_5pct_error_pct": 0.02,
+   "share_of_time_over_1pct": 0.0,
+   "share_of_time_over_5pct": 0.0
+  },
+  {
+   "symbol": "XTZ",
+   "source": "coinmarketcap",
+   "typical_delay_s": 4.4,
+   "typical_error_pct": 0.02,
+   "worst_5pct_error_pct": 0.03,
+   "share_of_time_over_1pct": 0.0,
+   "share_of_time_over_5pct": 0.0
+  },
+  {
+   "symbol": "ZEC",
+   "source": "coinmarketcap",
+   "typical_delay_s": 4.3,
+   "typical_error_pct": 0.02,
+   "worst_5pct_error_pct": 0.02,
+   "share_of_time_over_1pct": 0.0,
+   "share_of_time_over_5pct": 0.0
+  },
+  {
+   "symbol": "DASH",
+   "source": "coinmarketcap",
+   "typical_delay_s": 4.5,
+   "typical_error_pct": 0.02,
+   "worst_5pct_error_pct": 0.04,
+   "share_of_time_over_1pct": 0.0,
+   "share_of_time_over_5pct": 0.0
+  },
+  {
+   "symbol": "KSM",
+   "source": "coinmarketcap",
+   "typical_delay_s": 4.3,
+   "typical_error_pct": 0.02,
+   "worst_5pct_error_pct": 0.02,
+   "share_of_time_over_1pct": 0.0,
+   "share_of_time_over_5pct": 0.0
+  },
+  {
+   "symbol": "THETA",
+   "source": "coinmarketcap",
+   "typical_delay_s": 4.3,
+   "typical_error_pct": 0.02,
+   "worst_5pct_error_pct": 0.02,
+   "share_of_time_over_1pct": 0.0,
+   "share_of_time_over_5pct": 0.0
+  }
+ ],
+ "real_steep_hours": {
+  "cmcdex": {
+   "hours": 10,
+   "tokens": 6,
+   "delays_divided_by_1": {
+    "typical_error_pct": 1.32,
+    "worst_5pct_error_pct": 19.53,
+    "share_of_time_over_1pct": 55.9,
+    "share_of_time_over_5pct": 20.8
+   },
+   "delays_divided_by_2": {
+    "typical_error_pct": 0.79,
+    "worst_5pct_error_pct": 13.87,
+    "share_of_time_over_1pct": 44.7,
+    "share_of_time_over_5pct": 13.2
+   },
+   "delays_divided_by_5": {
+    "typical_error_pct": 0.39,
+    "worst_5pct_error_pct": 5.8,
+    "share_of_time_over_1pct": 29.7,
+    "share_of_time_over_5pct": 6.1
+   },
+   "delays_divided_by_10": {
+    "typical_error_pct": 0.22,
+    "worst_5pct_error_pct": 3.48,
+    "share_of_time_over_1pct": 19.1,
+    "share_of_time_over_5pct": 3.2
+   }
+  },
+  "coinmarketcap": {
+   "hours": 6,
+   "tokens": 3,
+   "delays_divided_by_1": {
+    "typical_error_pct": 0.04,
+    "worst_5pct_error_pct": 0.21,
+    "share_of_time_over_1pct": 0.0,
+    "share_of_time_over_5pct": 0.0
+   },
+   "delays_divided_by_2": {
+    "typical_error_pct": 0.02,
+    "worst_5pct_error_pct": 0.1,
+    "share_of_time_over_1pct": 0.0,
+    "share_of_time_over_5pct": 0.0
+   },
+   "delays_divided_by_5": {
+    "typical_error_pct": 0.01,
+    "worst_5pct_error_pct": 0.04,
+    "share_of_time_over_1pct": 0.0,
+    "share_of_time_over_5pct": 0.0
+   },
+   "delays_divided_by_10": {
+    "typical_error_pct": 0.0,
+    "worst_5pct_error_pct": 0.02,
+    "share_of_time_over_1pct": 0.0,
+    "share_of_time_over_5pct": 0.0
+   }
+  }
+ },
+ "real_hours_used": [
+  {
+   "symbol": "ZRX",
+   "hour_utc": "2025-12-30 00:00",
+   "move_pct": 28.1
+  },
+  {
+   "symbol": "DASH",
+   "hour_utc": "2026-01-14 06:00",
+   "move_pct": 15.0
+  },
+  {
+   "symbol": "UNI",
+   "hour_utc": "2026-02-11 14:00",
+   "move_pct": 16.8
+  },
+  {
+   "symbol": "COMP",
+   "hour_utc": "2026-02-13 20:00",
+   "move_pct": 19.5
+  },
+  {
+   "symbol": "INJ",
+   "hour_utc": "2026-02-19 01:00",
+   "move_pct": 20.4
+  },
+  {
+   "symbol": "KSM",
+   "hour_utc": "2026-04-17 06:00",
+   "move_pct": 15.2
+  },
+  {
+   "symbol": "KSM",
+   "hour_utc": "2026-04-17 07:00",
+   "move_pct": 19.1
+  },
+  {
+   "symbol": "KSM",
+   "hour_utc": "2026-04-17 08:00",
+   "move_pct": -16.4
+  },
+  {
+   "symbol": "THETA",
+   "hour_utc": "2026-04-18 05:00",
+   "move_pct": 15.5
+  },
+  {
+   "symbol": "APE",
+   "hour_utc": "2026-04-24 15:00",
+   "move_pct": 44.3
+  },
+  {
+   "symbol": "APE",
+   "hour_utc": "2026-04-24 19:00",
+   "move_pct": 27.5
+  },
+  {
+   "symbol": "KSM",
+   "hour_utc": "2026-05-07 12:00",
+   "move_pct": 17.6
+  },
+  {
+   "symbol": "BAT",
+   "hour_utc": "2026-10-11 15:00",
+   "move_pct": 15.8
+  },
+  {
+   "symbol": "APE",
+   "hour_utc": "2026-12-02 18:00",
+   "move_pct": -17.0
+  },
+  {
+   "symbol": "COMP",
+   "hour_utc": "2026-12-05 00:00",
+   "move_pct": -38.8
+  },
+  {
+   "symbol": "COMP",
+   "hour_utc": "2026-12-05 01:00",
+   "move_pct": 16.4
+  }
+ ]
+}

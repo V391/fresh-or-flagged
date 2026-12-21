@@ -1,0 +1,25 @@
+name: fresh-or-flagged-tracker
+
+x-tracker: &tracker
+  build:
+    context: ..
+    dockerfile: tracker/Dockerfile
+  image: fresh-or-flagged-tracker
+  restart: unless-stopped
+  volumes:
+    - ../data:/data
+  environment:
+    DATA_DIR: /data
+    PYTHONUNBUFFERED: "1"
+
+services:
+  trust-wallet:
+    <<: *tracker
+    env_file: ../.env
+    command: python track_trust_wallet.py
+  exchange:
+    <<: *tracker
+    command: python track_exchange.py
+  clock:
+    <<: *tracker
+    command: python clock.py

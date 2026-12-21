@@ -1,0 +1,58 @@
+name: fresh-or-flagged
+
+x-app: &app
+  build:
+    context: .
+    dockerfile: docker/app.Dockerfile
+  image: fresh-or-flagged-app
+  restart: unless-stopped
+
+services:
+  kafka:
+    image: apache/kafka:4.1.0
+    restart: unless-stopped
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_LOG_RETENTION_HOURS: 24
+      KAFKA_HEAP_OPTS: -Xmx512m
+    healthcheck:
+      # A port check. Kafka's own command line tools start a Java process on every call.
+      test: ["CMD-SHELL", "nc -z localhost 9092"]
+      interval: 5s
+      timeout: 10s
+      retries: 20
+  redis:
+    image: redis:7.4-alpine
+    restart: unless-stopped
+    command: redis-server --save "" --appendonly no
+  producer:
+    <<: *app
+    command: python producer.py
+    depends_on:
+      kafka: {condition: service_healthy}
+  stream:
+    build:
+      context: .
+      dockerfile: docker/spark.Dockerfile
+    image: fresh-or-flagged-stream
+    restart: unless-stopped
+    volumes: ["lake:/lake"]
+    depends_on:
+      kafka: {condition: service_healthy}
+      producer: {condition: service_started}
+  api:
+    <<: *app
+    command: uvicorn api:app --host 0.0.0.0 --port 8080 --no-access-log
+    ports: ["127.0.0.1:8088:8080"]
+
+volumes:
+  lake:

@@ -1,0 +1,20 @@
+{
+ "clients": 8,
+ "seconds": 20,
+ "tokens_per_request": 10,
+ "requests": 22049,
+ "requests_per_second": 1102,
+ "statuses": {
+  "200": 22049
+ },
+ "latency_ms": {
+  "p50": 6.8,
+  "p95": 9.5,
+  "p99": 13.5
+ },
+ "price_age_ms": {
+  "p50": 2445,
+  "p95": 3955,
+  "p99": 4284
+ }
+}
