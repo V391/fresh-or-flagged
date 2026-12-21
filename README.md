@@ -57,14 +57,14 @@ I killed each part while asking for all 47 prices several times a second:
 
 | Part killed | Every price flagged after | Fresh again after restart | Failed requests | Old prices served unflagged |
 |---|---|---|---|---|
-| Exchange feed | 9.3 s | 26.8 s | 0 | 0 |
-| Redis | 8.7 s | 4.7 s | 0 | 0 |
-| Spark | 8.0 s | 12.4 s | 0 | 0 |
-| Kafka | 5.6 s | 14.4 s | 0 | 0 |
+| Exchange feed | 9.9 s | 11.8 s | 0 | 0 |
+| Redis | 9.2 s | 5.2 s | 0 | 0 |
+| Spark | 7.7 s | 10.9 s | 0 | 0 |
+| Kafka | 5.8 s | 14.4 s | 0 | 0 |
 
 The first run of this test found two faults of my own. Requests hung when Redis was down, and quiet tokens took 129.5 seconds to come back after a feed outage. Both are fixed and covered by tests.
 
-Under load it answered 1,102 requests a second on one laptop: 6.8 ms typical, 13.5 ms at the 99th percentile, with prices typically 2.4 seconds old.
+Under load it answered 1,080 requests a second on one laptop: 7.0 ms typical, 13.2 ms at the 99th percentile, with prices typically 1.9 seconds old.
 
 **A design choice worth knowing:** an exchange sends nothing while a quiet token isn't moving. Counting age from the last price change would flag good prices as stale, so age counts from the last moment the live feed confirmed the price.
 

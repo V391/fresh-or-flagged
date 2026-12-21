@@ -1,49 +1,49 @@
 {
  "producer": {
   "killed": "producer",
-  "down_seconds": 25.6,
-  "answers": 192,
-  "errors": 0,
-  "silent_stale_prices": 0,
-  "first_fallback_after_s": null,
-  "first_flag_after_s": 9.3,
-  "all_flagged_after_s": 9.3,
-  "recovered": true,
-  "recovery_s": 26.8
- },
- "redis": {
-  "killed": "redis",
-  "down_seconds": 25.6,
-  "answers": 90,
-  "errors": 0,
-  "silent_stale_prices": 0,
-  "first_fallback_after_s": 0.5,
-  "first_flag_after_s": 8.7,
-  "all_flagged_after_s": 8.7,
-  "recovered": true,
-  "recovery_s": 4.7
- },
- "stream": {
-  "killed": "stream",
-  "down_seconds": 25.9,
+  "down_seconds": 25.7,
   "answers": 137,
   "errors": 0,
   "silent_stale_prices": 0,
   "first_fallback_after_s": null,
-  "first_flag_after_s": 8.0,
-  "all_flagged_after_s": 8.0,
+  "first_flag_after_s": 8.3,
+  "all_flagged_after_s": 9.9,
   "recovered": true,
-  "recovery_s": 12.4
+  "recovery_s": 11.8
+ },
+ "redis": {
+  "killed": "redis",
+  "down_seconds": 25.5,
+  "answers": 92,
+  "errors": 0,
+  "silent_stale_prices": 0,
+  "first_fallback_after_s": 0.4,
+  "first_flag_after_s": 7.8,
+  "all_flagged_after_s": 9.2,
+  "recovered": true,
+  "recovery_s": 5.2
+ },
+ "stream": {
+  "killed": "stream",
+  "down_seconds": 25.6,
+  "answers": 131,
+  "errors": 0,
+  "silent_stale_prices": 0,
+  "first_fallback_after_s": null,
+  "first_flag_after_s": 7.7,
+  "all_flagged_after_s": 7.7,
+  "recovered": true,
+  "recovery_s": 10.9
  },
  "kafka": {
   "killed": "kafka",
   "down_seconds": 25.9,
-  "answers": 147,
+  "answers": 148,
   "errors": 0,
   "silent_stale_prices": 0,
   "first_fallback_after_s": null,
-  "first_flag_after_s": 5.6,
-  "all_flagged_after_s": 5.6,
+  "first_flag_after_s": 3.2,
+  "all_flagged_after_s": 5.8,
   "recovered": true,
   "recovery_s": 14.4
  }
