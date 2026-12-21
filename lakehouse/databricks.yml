@@ -1,0 +1,75 @@
+bundle:
+  name: fresh-or-flagged
+
+variables:
+  catalog:
+    default: workspace
+  schema:
+    default: fresh_or_flagged
+
+resources:
+  schemas:
+    lake:
+      catalog_name: ${var.catalog}
+      name: ${var.schema}
+      comment: How old Trust Wallet's served prices are, kept as Delta tables
+  volumes:
+    landing:
+      catalog_name: ${var.catalog}
+      schema_name: ${resources.schemas.lake.name}
+      name: landing
+    checkpoints:
+      catalog_name: ${var.catalog}
+      schema_name: ${resources.schemas.lake.name}
+      name: checkpoints
+
+  jobs:
+    price_history:
+      name: fresh-or-flagged price history
+      max_concurrent_runs: 1
+      # A new file in the landing volume starts a run. Paused by default so it costs nothing while idle.
+      trigger:
+        pause_status: PAUSED
+        file_arrival:
+          url: /Volumes/${var.catalog}/${var.schema}/landing/
+      parameters:
+        - name: schema
+          default: ${var.catalog}.${var.schema}
+        - name: landing
+          default: /Volumes/${var.catalog}/${var.schema}/landing
+        - name: checkpoints
+          default: /Volumes/${var.catalog}/${var.schema}/checkpoints
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "4"
+      tasks:
+        - task_key: ingest
+          environment_key: default
+          max_retries: 2
+          spark_python_task:
+            python_file: pipeline.py
+            parameters: ["ingest", "--schema", "{{job.parameters.schema}}", "--landing", "{{job.parameters.landing}}", "--checkpoints", "{{job.parameters.checkpoints}}"]
+        - task_key: silver
+          depends_on: [{task_key: ingest}]
+          environment_key: default
+          spark_python_task:
+            python_file: pipeline.py
+            parameters: ["silver", "--schema", "{{job.parameters.schema}}", "--landing", "{{job.parameters.landing}}", "--checkpoints", "{{job.parameters.checkpoints}}"]
+        # The gate runs before gold, so bad data never reaches the result tables.
+        - task_key: check
+          depends_on: [{task_key: silver}]
+          environment_key: default
+          spark_python_task:
+            python_file: pipeline.py
+            parameters: ["check", "--schema", "{{job.parameters.schema}}", "--landing", "{{job.parameters.landing}}", "--checkpoints", "{{job.parameters.checkpoints}}"]
+        - task_key: gold
+          depends_on: [{task_key: check}]
+          environment_key: default
+          spark_python_task:
+            python_file: pipeline.py
+            parameters: ["gold", "--schema", "{{job.parameters.schema}}", "--landing", "{{job.parameters.landing}}", "--checkpoints", "{{job.parameters.checkpoints}}"]
+
+targets:
+  dev:
+    default: true

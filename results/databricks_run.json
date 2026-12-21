@@ -1,0 +1,124 @@
+{
+ "age": [
+  {
+   "provider": "cmcdex",
+   "tokens": 24.0,
+   "readings": 9048.0,
+   "median_age_s": 158.6,
+   "p95_age_s": 3298.7,
+   "max_age_s": 7555.7,
+   "pct_older_than_60s": 68.95
+  },
+  {
+   "provider": "coinmarketcap",
+   "tokens": 26.0,
+   "readings": 9802.0,
+   "median_age_s": 4.3,
+   "p95_age_s": 5.3,
+   "max_age_s": 18.1,
+   "pct_older_than_60s": 0.0
+  }
+ ],
+ "drift": [
+  {
+   "provider": "cmcdex",
+   "readings": 8228.0,
+   "median_gap_bps": 19.1,
+   "median_drift_bps": 4.6,
+   "p95_drift_bps": 38.5
+  },
+  {
+   "provider": "coinmarketcap",
+   "readings": 9350.0,
+   "median_gap_bps": 6.3,
+   "median_drift_bps": 0.0,
+   "p95_drift_bps": 4.6
+  }
+ ],
+ "checks": [
+  {
+   "check": "every good reading reached silver",
+   "passed": "true",
+   "checked_at": "2026-12-21T16:07:52.823Z"
+  },
+  {
+   "check": "every reading is in good or quarantine",
+   "passed": "true",
+   "checked_at": "2026-12-21T16:07:52.823Z"
+  },
+  {
+   "check": "every token has one source",
+   "passed": "true",
+   "checked_at": "2026-12-21T16:07:52.823Z"
+  },
+  {
+   "check": "no reading stored twice",
+   "passed": "true",
+   "checked_at": "2026-12-21T16:07:52.823Z"
+  },
+  {
+   "check": "under 5% of readings quarantined",
+   "passed": "true",
+   "checked_at": "2026-12-21T16:07:52.823Z"
+  }
+ ],
+ "loads": [
+  {
+   "loaded_at": "2026-12-21T16:02:57.201Z",
+   "readings": 11450.0,
+   "files": 8.0
+  },
+  {
+   "loaded_at": "2026-12-21T16:05:29.833Z",
+   "readings": 9300.0,
+   "files": 7.0
+  }
+ ],
+ "freshness_objective": [
+  {
+   "provider": "cmcdex",
+   "windows": 14.0,
+   "windows_met": 0.0
+  },
+  {
+   "provider": "coinmarketcap",
+   "windows": 14.0,
+   "windows_met": 14.0
+  }
+ ],
+ "runs": [
+  {
+   "started_utc": "2026-12-21 16:02:31",
+   "result": "SUCCESS",
+   "seconds": 111.4,
+   "task_seconds": {
+    "ingest": 45.0,
+    "silver": 19.0,
+    "check": 13.0,
+    "gold": 21.0
+   }
+  },
+  {
+   "started_utc": "2026-12-21 16:05:19",
+   "result": "SUCCESS",
+   "seconds": 74.4,
+   "task_seconds": {
+    "ingest": 26.0,
+    "silver": 12.0,
+    "check": 11.0,
+    "gold": 17.0
+   }
+  },
+  {
+   "started_utc": "2026-12-21 16:07:07",
+   "result": "SUCCESS",
+   "seconds": 68.5,
+   "task_seconds": {
+    "ingest": 19.0,
+    "silver": 12.0,
+    "check": 12.0,
+    "gold": 16.0
+   }
+  }
+ ]
+}

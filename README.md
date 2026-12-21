@@ -68,6 +68,25 @@ Under load it answered 1,080 requests a second on one laptop: 7.0 ms typical, 13
 
 **A design choice worth knowing:** an exchange sends nothing while a quiet token isn't moving. Counting age from the last price change would flag good prices as stale, so age counts from the last moment the live feed confirmed the price.
 
+## The history on Databricks
+
+The recordings also run through a Databricks job, defined in code as an asset bundle ([lakehouse](lakehouse)):
+
+1. **Ingest:** Auto Loader reads only the files it has not seen into bronze Delta tables.
+2. **Silver:** every reading gets its age on the exchange's clock and is merged once. Failed requests and rows with no price go to a quarantine table.
+3. **Check:** five data quality checks. If one fails, the job stops before the result tables change.
+4. **Gold:** price age and market drift by source and token, and a freshness objective: 99% of readings younger than 60 seconds, scored every 5 minutes.
+
+![The job run on Databricks](results/databricks_run.png)
+
+| | `cmcdex` | `coinmarketcap` |
+|---|---|---|
+| 5 minute windows that met the objective | **0 of 14** | 14 of 14 |
+
+- **Same answer twice:** the analysis above was done in DuckDB. This pipeline is separate code, and all 20 figures compared are the same.
+- **Only new data is loaded:** I landed the recording in two halves. The second run read the 7 new files and left the first 8 alone. A third run with nothing new added no rows.
+- **Time per run:** 69 to 111 seconds on serverless compute.
+
 ## Run it
 
 You need Docker, plus Python 3 for the outage test.

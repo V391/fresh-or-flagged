@@ -61,6 +61,31 @@ docker compose run --rm --no-deps -T api python load_test.py
 
 The outage test works out each price's age with its own clock reading, so it does not rely on the service's own answer. It writes `results/failure_tests.json`. The load test prints its result, which is saved as `results/load_test.json`.
 
+## 6. Run the history on Databricks
+
+You need a workspace with Unity Catalog (the [Free Edition](https://www.databricks.com/learn/free-edition) is enough) and the [Databricks CLI](https://docs.databricks.com/aws/en/dev-tools/cli/install).
+
+```
+databricks auth login --host https://<your workspace> --profile fresh-or-flagged
+python lakehouse/make_landing.py data/landing
+cd lakehouse
+databricks bundle deploy -p fresh-or-flagged
+databricks fs cp -r ../data/landing dbfs:/Volumes/workspace/fresh_or_flagged/landing -p fresh-or-flagged
+databricks bundle run price_history -p fresh-or-flagged
+cd ..
+python lakehouse/export_gold.py <warehouse id> <job id> results/databricks_run.json
+python lakehouse/reconcile.py results/databricks_run.json
+```
+
+`reconcile.py` compares the Databricks tables with `results/price_lag.json` and fails if any figure differs. The job can also start by itself when a file lands: set `pause_status` to `UNPAUSED` in `lakehouse/databricks.yml`.
+
+The same code is tested on local Spark:
+
+```
+docker build -t fresh-or-flagged-lakehouse -f docker/lakehouse.Dockerfile docker
+docker run --rm -v "${PWD}:/repo" fresh-or-flagged-lakehouse
+```
+
 ## Where each number comes from
 
 | In the README | File |
@@ -69,4 +94,5 @@ The outage test works out each price's age with its own clock reading, so it doe
 | Everything about 15% moves | `results/steep_move_simulation.json` |
 | Outage table | `results/failure_tests.json` |
 | Requests a second, response time, price age under load | `results/load_test.json` |
+| Databricks run times, files loaded, freshness objective | `results/databricks_run.json` |
 | 129.5 seconds before the fix | first outage run, 21 December 2026, before the opening quotes were added to `src/producer.py` |
